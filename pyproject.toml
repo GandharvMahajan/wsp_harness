@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wsp-harness"
+version = "0.1.0"
+description = "A harness for weight-space programming: an AI agent edits a language model by writing weight deltas, using metered model tools."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "torch",
+    "transformers",
+    "safetensors",
+    "filelock",
+]
+
+[project.optional-dependencies]
+remote = ["requests"]
+test = ["pytest", "tokenizers"]
+
+# The repository root is the package itself, so it can also be used in place as a folder named wsp_harness.
+[tool.setuptools]
+package-dir = { "wsp_harness" = "." }
+packages = ["wsp_harness", "wsp_harness.examples", "wsp_harness.tests"]
+
+[tool.setuptools.package-data]
+wsp_harness = ["skill/*.md", "skill/references/*.md", "skill/scripts/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
