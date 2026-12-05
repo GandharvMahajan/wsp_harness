@@ -228,3 +228,7 @@ CPU and cover:
 - a three-session search driven by a scripted agent
 
 The real Codex and Claude command-line tools are not run by the tests.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
